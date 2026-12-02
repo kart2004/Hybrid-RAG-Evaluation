@@ -1,6 +1,27 @@
 # Hybrid RAG
 
-Prajwal Kadri (`pkadri`)
+Karthik Prakash (`kprakash`) & Prajwal Kadri (`pkadri`)
+
+## HW4 Step 3 Baselines
+
+Step 3 runs both baselines on `dev` and `test` using `us.meta.llama3-1-8b-instruct-v1:0` via the CMU AI Gateway (`config.json`):
+
+- `closed_book` (`src/closed_book.py`): answers from LLM memory with no retrieval.
+- `baseline_rag` (`src/retrieve_rrf.py` + `src/pipeline.py`): reuses the HW3 pipeline (`cross` context reranker, `p1` prompt, `numsources` answer reranker) pointed at `KarthikPk-04/hector-boece-corpus`.
+
+```bash
+export CMU_AI_GATEWAY_API_KEY="your-key"
+python src/run_step3_baselines.py \
+  --config config.json \
+  --dev-questions data/questions_dev.jsonl \
+  --test-questions data/questions_test.jsonl
+```
+
+Outputs are written to `runs/dev/{closed_book,baseline_rag}.jsonl` and `runs/test/{closed_book,baseline_rag}.jsonl` and scored with `src/eval_generation.py` (unchanged) plus `false_abstention_rate`.
+
+---
+
+## HW3 Base Implementation
 
 This submission retrieves Wikipedia chunks, reranks the contexts, generates five answer candidates, and reranks those candidates. All commands below run from the directory containing this README, `config.json`, `src/`, and `runs/`.
 

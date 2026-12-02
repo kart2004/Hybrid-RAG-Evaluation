@@ -10,6 +10,7 @@ venv/
 *.log
 *.zip
 data/wiki_corpus.jsonl
+data/corpus.jsonl
 runs/candidates/pool_*.jsonl
 runs/reproduced/
 runs/recovery/
